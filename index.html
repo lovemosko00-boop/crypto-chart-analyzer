@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIPLECHECK AI - Chart Scanner</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:#e8edf7;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:850px;margin:auto}
+header{padding:20px 0;border-bottom:1px solid #263247}
+.logo{font-size:25px;font-weight:bold;color:#60a5fa}
+.sub{color:#8998ae;font-size:13px;margin-top:7px}
+h2{font-size:19px;margin-top:28px}
+.panel{
+ background:#111b2b;border:1px solid #26364c;
+ border-radius:13px;padding:18px;margin:14px 0;
+}
+.upload{
+ border:2px dashed #405675;border-radius:12px;
+ padding:30px 15px;text-align:center;
+}
+button{
+ background:#2563eb;color:white;border:0;
+ padding:14px 20px;border-radius:9px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.5}
+input{max-width:100%;margin:15px 0}
+#preview{display:none;width:100%;max-height:350px;
+ object-fit:contain;border-radius:10px;margin-top:15px}
+.agent{border-left:4px solid #64748b}
+.agent h3{margin-top:0}
+.status{color:#fbbf24;font-size:13px}
+.decision{text-align:center;padding:25px}
+.decision strong{font-size:30px;color:#fbbf24}
+.small{font-size:13px;color:#91a1b8;line-height:1.6}
+footer{text-align:center;color:#728198;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">◈ TRIPLECHECK AI</div>
+ <div class="sub">THREE AGENTS. ONE INDEPENDENT ASSESSMENT.</div>
+</header>
+
+<section class="panel">
+ <h2>Chart Scanner</h2>
+ <p class="small">Upload a TradingView chart screenshot for analysis.</p>
+
+ <div class="upload">
+  <div style="font-size:35px">📊</div>
+  <p>Select your trading chart</p>
+  <input type="file" id="chart" accept="image/*">
+  <img id="preview" alt="Uploaded chart preview">
+ </div>
+
+ <button id="scan" disabled>START TRIPLECHECK SCAN</button>
+ <p id="message" class="small">Select an image to begin.</p>
+</section>
+
+<h2>Independent AI Agents</h2>
+
+<div class="panel agent">
+ <h3>01 — Technical Chart Scanner</h3>
+ <p class="small">Examines market direction, candlesticks, support, resistance and technical indicators.</p>
+ <div class="status">Awaiting AI backend connection</div>
+</div>
+
+<div class="panel agent">
+ <h3>02 — Historical Setup Researcher</h3>
+ <p class="small">Searches historical market data for similar setups and evaluates their outcomes.</p>
+ <div class="status">Awaiting historical data connection</div>
+</div>
+
+<div class="panel agent">
+ <h3>03 — Independent Challenger</h3>
+ <p class="small">Challenges assumptions, checks contradictory evidence and identifies weak conclusions.</p>
+ <div class="status">Awaiting AI backend connection</div>
+</div>
+
+<h2>Final Trading Assessment</h2>
+<div class="panel decision">
+ <p class="small">SYSTEM DECISION</p>
+ <strong id="decision">NOT ANALYSED</strong>
+ <p class="small" id="explanation">
+ No trading decision has been generated.
+ The three AI agents are not yet connected.
+ </p>
+</div>
+
+<div class="panel">
+ <h3>System Integrity</h3>
+ <p class="small">
+ Website interface: Active<br>
+ Screenshot preview: Available<br>
+ Agent 1: Not connected<br>
+ Agent 2: Not connected<br>
+ Agent 3: Not connected<br>
+ Final decision engine: Not connected
+ </p>
+</div>
+
+<footer>
+ TRIPLECHECK AI © 2026<br>
+ Evidence before execution. Never trade blindly.
+</footer>
+</div>
+
+<script>
+const chart=document.getElementById("chart");
+const preview=document.getElementById("preview");
+const scan=document.getElementById("scan");
+const message=document.getElementById("message");
+
+chart.addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  message.textContent="Please select an image file.";
+  scan.disabled=true;
+  return;
+ }
+
+ if(file.size>10*1024*1024){
+  message.textContent="Image is too large. Maximum size is 10 MB.";
+  scan.disabled=true;
+  return;
+ }
+
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+ scan.disabled=false;
+ message.textContent="Chart uploaded successfully. Ready for backend integration.";
+ document.getElementById("decision").textContent="NOT ANALYSED";
+ document.getElementById("explanation").textContent=
+ "The chart is uploaded, but no AI analysis has been performed.";
+});
+
+scan.addEventListener("click",function(){
+ message.textContent=
+ "Upload successful. AI scanning is not available yet because the three-agent backend has not been connected.";
+});
+</script>
+</body>
+</html>
